@@ -8,9 +8,8 @@ Controle de boletos e pagamentos da Connect Academy: painel, baixa de boletos, r
 - `app.js`: regras e telas do sistema
 - `entrada.js`: login e ligação com o Supabase
 - `vendor/`: cópia fixa do supabase-js 2.120.0
-- `vercel.json`: cabeçalhos de segurança
 
-Site estático, sem etapa de build. Cada envio para a `main` atualiza o site na Vercel.
+Site estático, sem etapa de build. Cada envio para a `main` atualiza o site no GitHub Pages.
 
 ## Dados
 
