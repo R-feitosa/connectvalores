@@ -1,0 +1,5 @@
+.env*
+.vercel
+*.xlsx
+*.csv
+node_modules
