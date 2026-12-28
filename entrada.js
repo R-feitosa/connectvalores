@@ -35,24 +35,38 @@ function tela(primeiro){
  $('eb').textContent=primeiro?'Ativar e entrar':'Entrar';$('tr').textContent=primeiro?'Já tenho senha':'Primeiro acesso';$('ee').textContent='';$('se').value=$('s2').value='';mostra(false);$('se').placeholder=primeiro?'Nova senha':'Sua senha';
 }
 function mostra(v){for(const i of['se','s2'])$(i).type=v?'text':'password';$('ver').textContent=v?'Ocultar':'Mostrar';$('ver').setAttribute('aria-pressed',v)}
-// abertura curta: a logo se forma no centro, vai para o lugar e o formulário aparece. Uma vez por sessão.
+// abertura: o alvo se forma, a flecha acerta, o azul toma a tela e a logo se completa em volta do alvo.
+// Uma vez por sessão, cerca de 3 s; clique ou tecla pula.
 async function abertura(){
- const suave='cubic-bezier(.16,1,.3,1)',logo=$('logo'),r=logo.getBoundingClientRect(),z=Math.min(1.25,innerWidth*.82/r.width);
- const dx=innerWidth/2-(r.left+r.width/2),dy=innerHeight/2-(r.top+r.height/2),fim=[];
- logo.querySelectorAll('.l1 path').forEach((p,i)=>fim.push(p.animate([{transform:'translateY(118px)'},{transform:'none'}],{duration:850,delay:120+i*50,easing:suave,fill:'backwards'})));
- logo.querySelectorAll('.l2 path').forEach((p,i)=>fim.push(p.animate([{opacity:0},{opacity:1}],{duration:450,delay:700+i*45,easing:'ease-out',fill:'backwards'})));
- const centro=`translate(${dx}px,${dy}px) scale(${z})`;
- fim.push(logo.animate([{transform:centro},{transform:'none'}],{duration:750,delay:1350,easing:'cubic-bezier(.65,0,.2,1)',fill:'backwards'}));
- const surge=[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}];
- fim.push(document.querySelector('#marca p').animate(surge,{duration:500,delay:1850,easing:suave,fill:'backwards'}),$('fe').animate(surge,{duration:600,delay:1750,easing:suave,fill:'backwards'}));
-  // clique ou tecla pula direto para o fim
+ const logo=$('logo'),um=q=>logo.querySelector(q),r=logo.getBoundingClientRect(),u=r.width/520,fim=[];
+ const sai='cubic-bezier(.16,1,.3,1)',vai='cubic-bezier(.7,0,.2,1)';
+ const an=(el,q,delay,duration,easing=sai)=>{const a=el.animate(q,{duration,delay,easing,fill:'backwards'});fim.push(a);return a};
+ // câmera: k = escala, (x,y) = ponto da logo que fica no centro da tela, em unidades do desenho
+ const cx=(innerWidth/2-r.left)/u,cy=(innerHeight/2-r.top)/u,cam=(k,x,y)=>`translate(${cx-x*k}px,${cy-y*k}px) scale(${k})`;
+ const k1=Math.min(innerWidth*.62,innerHeight*.5)/(88*u),k2=Math.min(innerWidth*.84,820)/(520*u);
+ $('am').hidden=$('az').hidden=false;
+ an(um('.a1'),[{transform:'rotate(-200deg) scale(.7)',opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],0,850);
+ an(um('.a2'),[{transform:'rotate(220deg) scale(.4)',opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],110,800);
+ an(um('.fl'),[{transform:'translate(190px,-190px)'},{transform:'none'}],560,340,'cubic-bezier(.6,0,.9,.5)');
+ const B=900; // instante do impacto
+ an(um('.alvo'),[{transform:'none'},{transform:'scale(1.07)',offset:.3},{transform:'none'}],B,420,'ease-out');
+ an(logo,[{fill:'#0a1254'},{fill:'#f6c752'}],B,1,'linear');
+ an($('az'),[{transform:'scale(0)'},{transform:'scale(0)',offset:.001},{transform:`scale(${68*u*k1/(Math.max(innerWidth,innerHeight)*.75)})`,offset:.002,easing:'cubic-bezier(.45,0,.15,1)'},{transform:'scale(1)'}],B,720,'linear').effect.updateTiming({easing:'linear'});
+ fim.push($('cam').animate([{transform:cam(k1,130.4,65.8),easing:vai},{transform:cam(k2,260,78),offset:.38,easing:'linear'},{transform:cam(k2,260,78),offset:.68,easing:vai},{transform:'none'}],{duration:2050,delay:B+180,fill:'backwards'}));
+ logo.querySelectorAll('.le').forEach(p=>{const d=p.dataset.x-130.4;an(p,[{transform:`translateX(${-d*.45}px)`,opacity:0},{transform:'none',opacity:1}],B+480+Math.abs(d)*.55,700)});
+ an(um('.seta'),[{transform:'translateY(116px)'},{transform:'none'}],B+720,750);
+ logo.querySelectorAll('.ac').forEach(p=>an(p,[{transform:`translateX(${(p.dataset.x-260)*.4}px)`,opacity:0},{transform:'none',opacity:1}],B+950,700));
+ const surge=[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}];
+ an(document.querySelector('#marca p'),surge,B+2000,600);an($('fe'),surge,B+1900,650);
+ // as camadas de cor saem assim que o azul cobre tudo
+ const limpa=()=>$('am').hidden=true;fim.find(a=>a.effect.target===$('az')).finished.then(()=>{limpa();fim.push($('az').animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}))},limpa);
  const pula=()=>fim.forEach(a=>a.finish());addEventListener('pointerdown',pula);addEventListener('keydown',pula);
- await Promise.allSettled(fim.map(a=>a.finished));removeEventListener('pointerdown',pula);removeEventListener('keydown',pula);
+ await Promise.allSettled(fim.map(a=>a.finished));$('am').hidden=$('az').hidden=true;removeEventListener('pointerdown',pula);removeEventListener('keydown',pula);
 }
 async function login(aviso=''){
  $('msg').hidden=true;
  if($('ent').hidden){
-  let ja=false;try{ja=sessionStorage.getItem('cv-abertura3');sessionStorage.setItem('cv-abertura3','1')}catch{}
+  let ja=false;try{ja=sessionStorage.getItem('cv-abertura4');sessionStorage.setItem('cv-abertura4','1')}catch{}
   tela(false);$('ent').hidden=false;
   if(!ja&&!matchMedia('(prefers-reduced-motion: reduce)').matches)await abertura();
  }
@@ -65,7 +79,7 @@ async function abre(){
  if(!$('ent').hidden){$('ent').classList.add('sai');await new Promise(r=>setTimeout(r,280))}
  $('ent').hidden=true;$('topo').hidden=$('msg').hidden=$('novo').hidden=$('sair').hidden=false;document.querySelector('nav').hidden=false;
  window.claude={use:async n=>n==='db'?db:n==='downloads'?downloads:null};
- const s=document.createElement('script');s.src='app.js?v=9c8fec27';document.body.append(s);
+ const s=document.createElement('script');s.src='app.js?v=c45ae1bd';document.body.append(s);
 }
 $('tr').addEventListener('click',()=>tela(!ativando));
 $('ver').addEventListener('click',()=>mostra($('se').type==='password'));

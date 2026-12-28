@@ -169,7 +169,7 @@ const hot=window.claude?.hot;let volta=null;
 hot?.snapshot?.(()=>({S,q:['qb','qp','qc','cs','fo'].map(i=>[i,$(i).value]),d:dlg&&{...dlg,v:vals()}}));
 async function start(h){
  if(h?.S){Object.assign(S,h.S);h.q?.forEach(([i,v])=>$(i).value=v);volta=h.d}
- const aviso=t=>{$('msg').hidden=!t;if(t)$('msg').firstElementChild.textContent=t};
+ const aviso=t=>{$('msg').classList.remove('car');$('msg').hidden=!t;if(t)$('msg').firstElementChild.textContent=t};
  const tm=setTimeout(()=>aviso('Ainda não consegui carregar os dados. Verifique a conexão; continuo tentando.'),12000);
  const u=window.claude?.use;if(!u){clearTimeout(tm);return aviso('Entre para ver os boletos.')}
  u('downloads').then(d=>dl=d,()=>{});
