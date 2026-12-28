@@ -68,7 +68,7 @@ async function abre(){
  if(fumaca){fumaca.rajada(26);await new Promise(r=>setTimeout(r,650));fumaca.parar()}
  $('ent').hidden=true;$('topo').hidden=$('msg').hidden=$('novo').hidden=$('sair').hidden=false;document.querySelector('nav').hidden=false;
  window.claude={use:async n=>n==='db'?db:n==='downloads'?downloads:null};
- const s=document.createElement('script');s.src='app.js';document.body.append(s);
+ const s=document.createElement('script');s.src='app.js?v=9c8fec27';document.body.append(s);
 }
 $('tr').addEventListener('click',()=>tela(!ativando));
 $('ver').addEventListener('click',()=>mostra($('se').type==='password'));

@@ -11,7 +11,7 @@ Controle de boletos e pagamentos da Connect Academy: painel, baixa de boletos, r
 - `img/`: logo oficial da Connect Academy
 - `vendor/`: cópia fixa do supabase-js 2.120.0
 
-Site estático, sem etapa de build. Cada envio para a `main` atualiza o site no GitHub Pages.
+Site estático. Antes de cada commit, rode `sh versionar.sh` para o navegador não misturar arquivos antigos e novos. Cada envio para a `main` atualiza o site no GitHub Pages.
 
 ## Dados
 
