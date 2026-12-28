@@ -36,8 +36,9 @@ function tela(primeiro){
 }
 function mostra(v){for(const i of['se','s2'])$(i).type=v?'text':'password';$('ver').textContent=v?'Ocultar':'Mostrar';$('ver').setAttribute('aria-pressed',v)}
 // abertura: o alvo se forma, a flecha acerta, o azul toma a tela e a logo se completa em volta do alvo.
-// Uma vez por sessão, cerca de 3 s; clique ou tecla pula.
-async function abertura(){
+// Toca sempre que a página carrega; clique ou tecla pula. direto = já está logado: termina na logo e abre o painel.
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function abertura(direto){
  const logo=$('logo'),um=q=>logo.querySelector(q),r=logo.getBoundingClientRect(),u=r.width/520,fim=[];
  const sai='cubic-bezier(.16,1,.3,1)',vai='cubic-bezier(.7,0,.2,1)';
  const an=(el,q,delay,duration,easing=sai)=>{const a=el.animate(q,{duration,delay,easing,fill:'backwards'});fim.push(a);return a};
@@ -52,35 +53,42 @@ async function abertura(){
  an(um('.alvo'),[{transform:'none'},{transform:'scale(1.07)',offset:.3},{transform:'none'}],B,420,'ease-out');
  an(logo,[{fill:'#0a1254'},{fill:'#f6c752'}],B,1,'linear');
  an($('az'),[{transform:'scale(0)'},{transform:'scale(0)',offset:.001},{transform:`scale(${68*u*k1/(Math.max(innerWidth,innerHeight)*.75)})`,offset:.002,easing:'cubic-bezier(.45,0,.15,1)'},{transform:'scale(1)'}],B,720,'linear').effect.updateTiming({easing:'linear'});
- fim.push($('cam').animate([{transform:cam(k1,130.4,65.8),easing:vai},{transform:cam(k2,260,78),offset:.38,easing:'linear'},{transform:cam(k2,260,78),offset:.68,easing:vai},{transform:'none'}],{duration:2050,delay:B+180,fill:'backwards'}));
+ if(direto)fim.push($('cam').animate([{transform:cam(k1,130.4,65.8)},{transform:cam(k2,260,78)}],{duration:780,delay:B+180,easing:vai,fill:'both'}));
+ else fim.push($('cam').animate([{transform:cam(k1,130.4,65.8),easing:vai},{transform:cam(k2,260,78),offset:.38,easing:'linear'},{transform:cam(k2,260,78),offset:.68,easing:vai},{transform:'none'}],{duration:2050,delay:B+180,fill:'backwards'}));
  logo.querySelectorAll('.le').forEach(p=>{const d=p.dataset.x-130.4;an(p,[{transform:`translateX(${-d*.45}px)`,opacity:0},{transform:'none',opacity:1}],B+480+Math.abs(d)*.55,700)});
  an(um('.seta'),[{transform:'translateY(116px)'},{transform:'none'}],B+720,750);
  logo.querySelectorAll('.ac').forEach(p=>an(p,[{transform:`translateX(${(p.dataset.x-260)*.4}px)`,opacity:0},{transform:'none',opacity:1}],B+950,700));
- const surge=[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}];
- an(document.querySelector('#marca p'),surge,B+2000,600);an($('fe'),surge,B+1900,650);
+ if(!direto){const surge=[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}];
+ an(document.querySelector('#marca p'),surge,B+2000,600);an($('fe'),surge,B+1900,650)}
  // as camadas de cor saem assim que o azul cobre tudo
  const limpa=()=>$('am').hidden=true;fim.find(a=>a.effect.target===$('az')).finished.then(()=>{limpa();fim.push($('az').animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}))},limpa);
  const pula=()=>fim.forEach(a=>a.finish());addEventListener('pointerdown',pula);addEventListener('keydown',pula);
  await Promise.allSettled(fim.map(a=>a.finished));$('am').hidden=$('az').hidden=true;removeEventListener('pointerdown',pula);removeEventListener('keydown',pula);
 }
-async function login(aviso=''){
+async function login(aviso='',anima=true){
  $('msg').hidden=true;
  if($('ent').hidden){
-  let ja=false;try{ja=sessionStorage.getItem('cv-abertura4');sessionStorage.setItem('cv-abertura4','1')}catch{}
   tela(false);$('ent').hidden=false;
-  if(!ja&&!matchMedia('(prefers-reduced-motion: reduce)').matches)await abertura();
+  if(anima&&!calmo)await abertura();
  }
  $('ee').textContent=aviso;
 }
-async function abre(){
- const{data,error}=await sb.from('cv_acessos').select('user_id').limit(1);
- if(error)return login('Não foi possível conectar. Tente de novo em instantes.');
- if(!data.length){await sb.auth.signOut({scope:'local'});return login('Esta conta ainda não foi liberada. Use Primeiro acesso com o seu código.')}
- if(!$('ent').hidden){$('ent').classList.add('sai');await new Promise(r=>setTimeout(r,280))}
- $('ent').hidden=true;$('topo').hidden=$('msg').hidden=$('novo').hidden=$('sair').hidden=false;document.querySelector('nav').hidden=false;
+async function abre(intro){
+ const ent=$('ent'),{data,error}=await sb.from('cv_acessos').select('user_id').limit(1);
+ if(error||!data.length){
+  if(!error)await sb.auth.signOut({scope:'local'});
+  if(intro){await intro;ent.hidden=true;ent.classList.remove('direto');$('logo').getAnimations({subtree:true}).forEach(a=>a.cancel())}
+  return login(error?'Não foi possível conectar. Tente de novo em instantes.':'Esta conta ainda não foi liberada. Use Primeiro acesso com o seu código.',false);
+ }
+ const some=async()=>{if(!ent.hidden){ent.classList.add('sai');await new Promise(r=>setTimeout(r,280));ent.hidden=true}};
+ if(!intro)await some();
+ $('topo').hidden=$('msg').hidden=$('novo').hidden=$('sair').hidden=false;document.querySelector('nav').hidden=false;
  window.claude={use:async n=>n==='db'?db:n==='downloads'?downloads:null};
  const s=document.createElement('script');s.src='app.js?v=c45ae1bd';document.body.append(s);
+ // os boletos carregam por trás enquanto a abertura toca
+ if(intro){await intro;await some()}
 }
+function direto(){if(calmo)return abre();$('ent').classList.add('direto');$('ent').hidden=false;return abre(abertura(true))}
 $('tr').addEventListener('click',()=>tela(!ativando));
 $('ver').addEventListener('click',()=>mostra($('se').type==='password'));
 $('fe').addEventListener('submit',async e=>{
@@ -101,5 +109,5 @@ $('fe').addEventListener('submit',async e=>{
 });
 $('sair').addEventListener('click',async()=>{await sb.auth.signOut({scope:'local'});location.reload()});
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&aberto)location.reload()});
-sb.auth.getSession().then(({data})=>data.session?abre():login(),()=>login());
+sb.auth.getSession().then(({data})=>data.session?direto():login(),()=>login());
 }
