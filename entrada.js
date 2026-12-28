@@ -3,7 +3,7 @@
 const URL_='https://sjgtriryzpjzmhjcikbk.supabase.co',KEY='sb_publishable_QW9ETmvd-pbHNq0jhrvb1w_MkjededP';
 const $=i=>document.getElementById(i);
 const sb=supabase.createClient(URL_,KEY,{auth:{storageKey:'connect-valores',detectSessionInUrl:false}});
-let ativando=false,aberto=false,palco=null;
+let ativando=false,aberto=false;
 
 // mesma interface que app.js usa: collection().limit().onSnapshot() e doc().set/update/delete
 const erro=e=>({code:e?.code==='42501'?'invalid_argument':'unavailable',message:e?.message});
@@ -35,19 +35,26 @@ function tela(primeiro){
  $('eb').textContent=primeiro?'Ativar e entrar':'Entrar';$('tr').textContent=primeiro?'Já tenho senha':'Primeiro acesso';$('ee').textContent='';$('se').value=$('s2').value='';mostra(false);$('se').placeholder=primeiro?'Nova senha':'Sua senha';
 }
 function mostra(v){for(const i of['se','s2'])$(i).type=v?'text':'password';$('ver').textContent=v?'Ocultar':'Mostrar';$('ver').setAttribute('aria-pressed',v)}
-// abertura em tela cheia: uma vez por sessão do navegador, com opção de pular
+// abertura curta: a logo se forma no centro, vai para o lugar e o formulário aparece. Uma vez por sessão.
+async function abertura(){
+ const suave='cubic-bezier(.16,1,.3,1)',logo=$('logo'),r=logo.getBoundingClientRect(),z=Math.min(1.25,innerWidth*.82/r.width);
+ const dx=innerWidth/2-(r.left+r.width/2),dy=innerHeight/2-(r.top+r.height/2),fim=[];
+ logo.querySelectorAll('.l1 path').forEach((p,i)=>fim.push(p.animate([{transform:'translateY(118px)'},{transform:'none'}],{duration:850,delay:120+i*50,easing:suave,fill:'backwards'})));
+ logo.querySelectorAll('.l2 path').forEach((p,i)=>fim.push(p.animate([{opacity:0},{opacity:1}],{duration:450,delay:700+i*45,easing:'ease-out',fill:'backwards'})));
+ const centro=`translate(${dx}px,${dy}px) scale(${z})`;
+ fim.push(logo.animate([{transform:centro},{transform:'none'}],{duration:750,delay:1350,easing:'cubic-bezier(.65,0,.2,1)',fill:'backwards'}));
+ const surge=[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}];
+ fim.push(document.querySelector('#marca p').animate(surge,{duration:500,delay:1850,easing:suave,fill:'backwards'}),$('fe').animate(surge,{duration:600,delay:1750,easing:suave,fill:'backwards'}));
+  // clique ou tecla pula direto para o fim
+ const pula=()=>fim.forEach(a=>a.finish());addEventListener('pointerdown',pula);addEventListener('keydown',pula);
+ await Promise.allSettled(fim.map(a=>a.finished));removeEventListener('pointerdown',pula);removeEventListener('keydown',pula);
+}
 async function login(aviso=''){
  $('msg').hidden=true;
  if($('ent').hidden){
-  let ja=false;try{ja=sessionStorage.getItem('cv-abertura2');sessionStorage.setItem('cv-abertura2','1')}catch{}
-  const e=$('ent'),toca=!ja&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  tela(false);if(toca)e.classList.add('abre');e.hidden=false;
-  try{await $('logo').decode()}catch{}
-  palco??=criarPalco($('pal'),$('logo'));$('pula').hidden=!toca;
-  const pula=ev=>{if(ev.type==='click'||['Escape','Enter',' '].includes(ev.key))palco.pular()};
-  if(toca){addEventListener('click',pula);addEventListener('keydown',pula)}
-  await palco.abrir(toca);removeEventListener('click',pula);removeEventListener('keydown',pula);
-  $('pula').hidden=true;e.classList.remove('abre');e.classList.add('entra');
+  let ja=false;try{ja=sessionStorage.getItem('cv-abertura3');sessionStorage.setItem('cv-abertura3','1')}catch{}
+  tela(false);$('ent').hidden=false;
+  if(!ja&&!matchMedia('(prefers-reduced-motion: reduce)').matches)await abertura();
  }
  $('ee').textContent=aviso;
 }
@@ -55,15 +62,13 @@ async function abre(){
  const{data,error}=await sb.from('cv_acessos').select('user_id').limit(1);
  if(error)return login('Não foi possível conectar. Tente de novo em instantes.');
  if(!data.length){await sb.auth.signOut({scope:'local'});return login('Esta conta ainda não foi liberada. Use Primeiro acesso com o seu código.')}
- if(palco&&!$('ent').hidden){$('ent').classList.add('sai');await palco.sair()}
+ if(!$('ent').hidden){$('ent').classList.add('sai');await new Promise(r=>setTimeout(r,280))}
  $('ent').hidden=true;$('topo').hidden=$('msg').hidden=$('novo').hidden=$('sair').hidden=false;document.querySelector('nav').hidden=false;
  window.claude={use:async n=>n==='db'?db:n==='downloads'?downloads:null};
  const s=document.createElement('script');s.src='app.js?v=9c8fec27';document.body.append(s);
 }
 $('tr').addEventListener('click',()=>tela(!ativando));
 $('ver').addEventListener('click',()=>mostra($('se').type==='password'));
-$('toque').addEventListener('click',()=>palco?.pulso());
-$('fe').addEventListener('pointermove',ev=>{const r=$('fe').getBoundingClientRect();$('fe').style.setProperty('--mx',ev.clientX-r.left+'px');$('fe').style.setProperty('--my',ev.clientY-r.top+'px')});
 $('fe').addEventListener('submit',async e=>{
  e.preventDefault();const email=$('em').value.trim().toLowerCase(),senha=$('se').value,diz=t=>$('ee').textContent=t;diz('');
  if(!email||!senha)return diz('Preencha o e-mail e a senha.');

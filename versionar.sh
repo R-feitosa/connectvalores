@@ -3,4 +3,4 @@
 set -e
 h(){ sha256sum "$1" | cut -c1-8; }
 sed -i -E "s#'app\.js(\?v=[0-9a-f]*)?'#'app.js?v=$(h app.js)'#" entrada.js
-for f in palco.js entrada.js; do sed -i -E "s#src=\"$f(\?v=[0-9a-f]*)?\"#src=\"$f?v=$(h $f)\"#" index.html; done
+for f in entrada.js; do sed -i -E "s#src=\"$f(\?v=[0-9a-f]*)?\"#src=\"$f?v=$(h $f)\"#" index.html; done
