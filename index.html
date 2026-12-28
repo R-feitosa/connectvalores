@@ -37,42 +37,41 @@ nav button[aria-current=page]{background:#ffffff1f;color:#fff;box-shadow:inset 0
 @media(max-width:760px){nav{order:3;width:100%}nav button{flex:1 0 auto;padding-inline:8px}header .w{column-gap:10px}#novo{padding-inline:12px;font-size:15px}.logo{font-size:16px;gap:7px}.logo img{height:28px}.logo span{padding-left:7px}header .w{column-gap:7px}header #novo,header #sair{padding-inline:9px;font-size:14px}}
 #msg{padding-block:12px}#msg p{background:var(--wab);color:var(--wa);padding:12px 16px;border-radius:12px}
 </style>
-<header id="topo" hidden><div class="w"><div class="logo"><img src="img/connect-academy.webp" width="520" height="157" alt="Connect Academy"><span>valores</span></div>
+<header id="topo" hidden><div class="w"><div class="logo"><img src="img/connect-academy.svg" width="520" height="157" alt="Connect Academy"><span>valores</span></div>
 <nav aria-label="Seções" hidden><button data-tab="painel">Painel</button><button data-tab="boletos">Boletos</button><button data-tab="pagamentos">Pagamentos</button><button data-tab="clientes">Clientes</button></nav>
 <button class="b p" id="novo" data-a="novo" hidden>Novo cliente</button><button class="b" id="sair" hidden>Sair</button></div></header>
 <div class="w" id="msg" role="status" hidden><p>Carregando os boletos…</p></div>
 <style>
 #sair{background:none;border-color:#ffffff50}
-#ent{min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:30px;padding:clamp(96px,17vh,170px) 20px 28px;overflow:hidden;position:relative;background:linear-gradient(#1c2990,#0a1254 var(--h),var(--soft) var(--h));--h:clamp(330px,46dvh,450px)}
-#marca{position:relative;border:0;background:none;padding:0;border-radius:12px;width:min(300px,74vw)}
-#marca img{display:block;width:100%;height:auto;position:relative}
-#fum{position:absolute;left:50%;bottom:0;width:min(440px,100vw);height:calc(100% + 34vh);transform:translateX(-50%);pointer-events:none}
-#fe{position:relative;width:100%;max-width:400px;display:grid;gap:16px;padding:28px 24px 24px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 24px 60px -18px #030722a6}
-#fe h1{font-size:25px;font-weight:700;line-height:1.2;max-width:none}#fe h1 span{font-weight:300}#es{color:var(--mut);font-size:15px;margin-top:-8px}
-#fe label{font-size:14px;font-weight:500}.cx{position:relative;display:block;margin-top:5px}.cx svg{position:absolute;left:15px;top:16px;width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-#fe .cx input{margin:0;min-height:52px;padding-left:46px;border-radius:14px;background:var(--bg);transition:border-color .15s,box-shadow .15s}#fe .cx input:focus{outline:0;border-color:var(--in);box-shadow:0 0 0 4px #f6c75259}
-#ver{position:absolute;right:4px;top:4px;min-height:44px;padding:0 12px;border:0;border-radius:11px;background:none;color:var(--in);font-size:14px;font-weight:600}#fe #se{padding-right:92px}
-#eb{min-height:52px;border-radius:14px;font-size:17px;transition:transform .12s}#eb:active{transform:scale(.98)}
-#tr{border:0;background:none;color:var(--in);font-weight:600;min-height:44px}
-#ee{color:var(--bad);font-weight:500;font-size:15px}#ee:empty{display:none}
-#ent footer{color:var(--mut);font-size:14px;text-align:center;max-width:36ch}
-.sobe{animation:sobe .6s cubic-bezier(.2,.8,.2,1) backwards}@keyframes sobe{from{opacity:0;transform:translateY(22px)}}
-#ab{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:26px;padding:20px;border:0;background:radial-gradient(70% 60% at 50% 38%,#1c2990,#0a1254 60%,#050b35);color:#fff;transition:opacity .45s}#ab.fim{opacity:0;pointer-events:none}
-#ab svg{width:min(340px,84vw);overflow:visible}#ab ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);width:min(340px,84vw);font-size:14px;color:#8f9ad0;text-align:center}#ab li{transition:color .2s}#ab li.on{color:#f6c752;font-weight:600}
-#trilho{width:min(340px,84vw);height:5px;border-radius:9px;background:#ffffff24;overflow:hidden}#trilho i{display:block;height:100%;background:#f6c752;transform-origin:0 0;transform:scaleX(0)}
-#ab p{width:min(340px,84vw);display:flex;justify-content:space-between;align-items:baseline;margin-top:-14px}#ab b{font-size:22px;font-variant-numeric:tabular-nums}#ab small{font-size:14px;color:#8f9ad0}
-@media(max-height:700px){#ent{padding-top:76px;gap:22px}}
+#ent{color-scheme:dark;color:#fff;background:#0a1254;min-height:100dvh;position:relative;display:grid;align-items:center;justify-items:center;gap:clamp(28px,5vh,60px);padding:max(28px,5vh) 20px;overflow:hidden;--line:#ffffff2e;--mut:#b9c2ee;--bg:#060b3a99;--bad:#ffb0a8}
+#pal{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#marca,#fe{position:relative}#marca{width:min(330px,78vw);text-align:center}#marca button{display:block;width:100%;padding:0;border:0;background:none;border-radius:10px}#marca img{display:block;width:100%;height:auto}
+#marca p{margin-top:22px;font-size:clamp(17px,1.7vw,25px);font-weight:300;line-height:1.35}#marca p b{font-weight:700}
+#fe{width:100%;max-width:410px;display:grid;gap:16px;padding:30px 26px 18px;border-radius:26px;background:linear-gradient(150deg,#ffffff24,#ffffff0a 45%,#ffffff14);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 40px 90px -30px #000c}
+#fe::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:radial-gradient(260px circle at var(--mx,20%) var(--my,0%),#ffe9b4,#f6c752 30%,#ffffff30 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#fe h1{font-size:29px;font-weight:300;max-width:none}#fe h1 b{font-weight:700}#es{color:var(--mut);font-size:15px;margin-top:-8px}
+#fe label{font-size:14px;font-weight:500}.cx{position:relative;display:block;margin-top:5px}.cx svg{position:absolute;left:15px;top:16px;width:20px;height:20px;fill:none;stroke:#f6c752;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#fe .cx input{margin:0;min-height:52px;padding-left:46px;border-radius:14px;transition:border-color .15s,box-shadow .15s}#fe .cx input::placeholder{color:#a4aee0}#fe .cx input:focus{outline:0;border-color:#f6c752;box-shadow:0 0 0 4px #f6c75238}
+#ver{position:absolute;right:4px;top:4px;min-height:44px;padding:0 12px;border:0;border-radius:11px;background:none;color:#ffe09a;font-size:14px;font-weight:600}#fe #se{padding-right:92px}
+#eb{min-height:54px;border-radius:14px;font-size:17px;transition:transform .12s,box-shadow .2s;box-shadow:0 10px 30px -10px #f6c752b0}#eb:hover{box-shadow:0 14px 40px -8px #f6c752}#eb:active{transform:scale(.98)}
+#tr{border:0;background:none;color:#ffe09a;font-weight:600;min-height:44px}#ee{color:var(--bad);font-weight:500;font-size:15px}#ee:empty{display:none}
+#fe small{color:var(--mut);font-size:13px;text-align:center;margin-top:-8px;padding-bottom:6px}
+#pula{position:absolute;right:20px;bottom:max(20px,env(safe-area-inset-bottom));z-index:2;min-height:44px;padding:0 18px;border:1px solid #ffffff4d;border-radius:99px;background:#0a125480;color:#fff;font-size:14px}
+#ent.abre #marca img,#ent.abre #marca p,#ent.abre #fe{visibility:hidden}
+#ent.entra #fe{animation:cartao .8s cubic-bezier(.2,.9,.2,1) backwards}#ent.entra #marca p{animation:cartao .8s .12s cubic-bezier(.2,.9,.2,1) backwards}@keyframes cartao{from{opacity:0;transform:translateY(46px) scale(.96)}}
+#ent.sai #fe,#ent.sai #marca{transition:opacity .45s,transform .8s cubic-bezier(.6,0,.9,.4);opacity:0;transform:scale(1.25)}
+@media(min-width:900px){#ent{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding-inline:max(5vw,calc(50vw - 640px))}#marca{width:min(540px,100%);text-align:left;justify-self:start}#marca p{margin-top:34px}#fe{justify-self:end}}
+@media(max-width:899px){#ent{align-content:center}#marca p{margin-top:14px}#marca p br{display:none}}
 </style>
-<section id="ent" hidden><button type="button" id="marca" aria-label="Connect Academy"><canvas id="fum" aria-hidden="true"></canvas><img id="logo" src="img/connect-academy.webp" width="520" height="157" alt=""></button>
+<section id="ent" hidden><canvas id="pal" aria-hidden="true"></canvas>
+<div id="marca"><button type="button" id="toque" aria-label="Connect Academy"><img id="logo" src="img/connect-academy.svg" width="520" height="157" alt=""></button><p>Conhecimento que gera<br> <b>resultados reais.</b></p></div>
 <form id="fe" novalidate><h1 id="et"></h1><p id="es"></p>
 <label>E-mail<span class="cx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg><input id="em" type="email" autocomplete="username" placeholder="seu@email.com.br" required></span></label>
 <label id="lc" hidden>Código de ativação<span class="cx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3"/></svg><input id="co" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="Cole o código recebido"></span></label>
 <label for="se"><span id="ls">Senha</span><span class="cx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="se" type="password" autocomplete="current-password" placeholder="Sua senha" required><button type="button" id="ver" aria-pressed="false">Mostrar</button></span></label>
 <label id="l2" hidden>Repita a senha<span class="cx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="s2" type="password" autocomplete="new-password" placeholder="Digite de novo"></span></label>
-<p id="ee" role="alert"></p><button class="b p" id="eb">Entrar</button><button type="button" id="tr"></button></form>
-<footer>Esqueceu a senha? Peça um novo código e use Primeiro acesso.</footer></section>
-<button type="button" id="ab" hidden aria-label="Pular abertura"><svg viewBox="0 0 340 190" aria-hidden="true"><g id="abb"></g><path d="M0 189.5H340" stroke="#ffffff40"/><path id="abl" d="M22 158 105 122 190 92 300 26" pathLength="1" fill="none" stroke="#f6c752" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.1" stroke-dashoffset="1.1"/><path id="aba" d="M281 14 318 14 303 48Z" fill="#f6c752" stroke="#f6c752" stroke-width="5" stroke-linejoin="round" opacity="0"/></svg>
-<ol><li>Clientes</li><li>Boletos</li><li>Baixas</li><li>Painel</li></ol><span id="trilho"><i></i></span><p><span id="abt"></span><b id="abn">0%</b></p><small>Toque para pular</small></button>
+<p id="ee" role="alert"></p><button class="b p" id="eb">Entrar</button><button type="button" id="tr"></button><small>Esqueceu a senha? Peça um novo código e use Primeiro acesso.</small></form>
+<button type="button" id="pula" hidden>Pular</button></section>
 <noscript><p class="w">Ative o JavaScript para usar o Connect Valores.</p></noscript>
 
 <style>
@@ -153,6 +152,6 @@ label.ck{display:flex;gap:10px;align-items:center;min-height:44px}.dg{display:fl
 <dialog id="dl"></dialog><div id="toast" role="status" hidden></div>
 
 <script src="vendor/supabase-2.120.0.js" defer></script>
-<script src="fumaca.js?v=f44b04c1" defer></script>
-<script src="entrada.js?v=c204f567" defer></script>
+<script src="palco.js?v=d3d34021" defer></script>
+<script src="entrada.js?v=035c7763" defer></script>
 </body></html>

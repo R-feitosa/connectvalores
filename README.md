@@ -7,7 +7,7 @@ Controle de boletos e pagamentos da Connect Academy: painel, baixa de boletos, r
 - `index.html`: telas e estilo
 - `app.js`: regras e telas do sistema
 - `entrada.js`: login e ligação com o Supabase
-- `fumaca.js`: efeito de fumaça do login, portado do Smoke Agendas
+- `palco.js`: abertura em tela cheia e fundo vivo do login, desenhados para a marca
 - `img/`: logo oficial da Connect Academy
 - `vendor/`: cópia fixa do supabase-js 2.120.0
 
